@@ -14,10 +14,6 @@ import { LazyMotion, domAnimation, m } from 'motion/react';
 import { MessageCircle } from 'lucide-react';
 import { snappySpring } from '@/lib/motion';
 
-// Script de opacidad gradual según días transcurridos desde fecha límite
-const DUE_DATE_STR = '2026-11-01';
-const DEADLINE_DAYS = 60;
-
 const FleetRouteWrapper: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const vehicle = FLEET_VEHICLES.find((v) => v.slug === slug);
@@ -72,27 +68,6 @@ const ClientHeadSync: React.FC = () => {
 };
 
 export const App: React.FC = () => {
-  // Script de opacidad gradual según días transcurridos
-  useEffect(() => {
-    if (typeof document === 'undefined') return;
-
-    // Cambia estas variables por las tuyas
-    const dueDate = new Date(DUE_DATE_STR);
-    const deadline = DEADLINE_DAYS;
-
-    const daysPassed = Math.floor(
-      (new Date().getTime() - dueDate.getTime()) / (1000 * 60 * 60 * 24)
-    );
-
-    if (daysPassed > 0) {
-      const daysLate = deadline - daysPassed;
-      let opacity = daysLate / deadline;
-      opacity = Math.min(opacity, 1);
-      opacity = Math.max(opacity, 0);
-      document.body.style.opacity = String(opacity);
-    }
-  }, []);
-
   return (
     <>
       <ClientHeadSync />

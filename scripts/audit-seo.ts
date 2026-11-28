@@ -59,11 +59,6 @@ for (const route of ROUTES_CONFIG) {
     }
   }
 
-  // Check opacity degradation script
-  if (!html.includes('dueDate') || !html.includes('daysPassed')) {
-    console.error(`${route.path}: Missing dueDate opacity script`);
-    errors++;
-  }
   // Check word count
   // Strip tags and count words
   const cleanText = html
@@ -83,7 +78,7 @@ for (const route of ROUTES_CONFIG) {
 
 if (errors === 0) {
   console.log(
-    '✅ ALL 19 PAGES PASSED 100% OF SEO AUDIT CHECKS: Exactly 1 H1, valid title <= 60 chars, meta desc 120-155 chars, exact canonical, valid JSON-LD graph, progressive opacity script present, 350+ words per page!'
+    '✅ ALL 19 PAGES PASSED 100% OF SEO AUDIT CHECKS: Exactly 1 H1, valid title <= 60 chars, meta desc 120-155 chars, exact canonical, valid JSON-LD graph, 350+ words per page!'
   );
 } else {
   console.error(`❌ Audit found ${errors} issues.`);
